@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: init-1
+      author: automated
+      changes:
+        - createTable:
+            tableName: dummy_table
+            columns:
+              - column:
+                  name: id
+                  type: INT
+                  constraints:
+                    primaryKey: true
+                    nullable: false

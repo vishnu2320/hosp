@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+MAVEN_HOME="$SCRIPT_DIR/.mvn/apache-maven"
+
+if command -v mvn >/dev/null 2>&1; then
+  mvn "$@"
+  exit $?
+fi
+
+mkdir -p "$SCRIPT_DIR/.mvn"
+if [ ! -d "$MAVEN_HOME" ]; then
+  echo "Downloading Apache Maven 3.8.8 into $SCRIPT_DIR/.mvn ..."
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSLo "$SCRIPT_DIR/.mvn/apache-maven.zip" "https://archive.apache.org/dist/maven/maven-3/3.8.8/binaries/apache-maven-3.8.8-bin.zip"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -qO "$SCRIPT_DIR/.mvn/apache-maven.zip" "https://archive.apache.org/dist/maven/maven-3/3.8.8/binaries/apache-maven-3.8.8-bin.zip"
+  else
+    echo "Error: curl or wget required to download Maven." >&2
+    exit 1
+  fi
+  unzip -q "$SCRIPT_DIR/.mvn/apache-maven.zip" -d "$SCRIPT_DIR/.mvn"
+  if [ -d "$SCRIPT_DIR/.mvn/apache-maven-3.8.8" ]; then
+    mv "$SCRIPT_DIR/.mvn/apache-maven-3.8.8" "$MAVEN_HOME"
+  fi
+  rm -f "$SCRIPT_DIR/.mvn/apache-maven.zip"
+fi
+
+exec "$MAVEN_HOME/bin/mvn" "$@"

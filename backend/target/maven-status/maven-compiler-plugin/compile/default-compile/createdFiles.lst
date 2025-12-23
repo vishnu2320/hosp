@@ -1,0 +1,10 @@
+com\hms\entity\Patient.class
+com\hms\repository\PatientRepository.class
+com\hms\config\HibernateConfig.class
+com\hms\config\tenant\TenantIdentifierResolver.class
+com\hms\config\tenant\TenantFilter.class
+com\hms\config\tenant\MultiTenantConnectionProviderImpl.class
+com\hms\config\tenant\TenantContext.class
+com\hms\CoreApplication.class
+com\hms\config\SchemaInitService.class
+com\hms\controller\PatientController.class
